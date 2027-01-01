@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<section class="auth card"><p class="eyebrow">WELCOME BACK</p><h1>Care, made simpler.</h1><p class="muted">Sign in to manage daily medicines, meals and checkups.</p>
+<form method="post"><label>Email address<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="primary wide">Sign in</button></form><p>New here? <a href="{{url_for('register')}}">Create a family account</a></p></section>{% endblock %}
