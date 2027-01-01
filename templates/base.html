@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElderCare | Smart Assistance</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav class="nav"><a class="brand" href="{{ url_for('dashboard') }}">
+<svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="ElderCare heart with pharmacy plus">
+  <path d="M24 42S5 30 5 17.5C5 9.8 14.2 5.1 21 11l3 2.7 3-2.7C33.8 5.1 43 9.8 43 17.5 43 30 24 42 24 42Z" fill="#FFFFFF" stroke="#DCEAF5" stroke-width="2"/>
+  <rect x="21" y="15" width="6" height="19" rx="1.5" fill="#285B91"/>
+  <rect x="14.5" y="21.5" width="19" height="6" rx="1.5" fill="#285B91"/>
+</svg>
+<span>ElderCare</span></a>
+<div><a href="{{ url_for('dashboard') }}">Dashboard</a>{% if session.get('user_id') %}<a href="{{ url_for('logout') }}">Sign out</a>{% endif %}</div></nav>
+<main class="container">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>{% block scripts %}{% endblock %}</body></html>
