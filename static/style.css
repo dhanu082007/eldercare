@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+:root{--ink:#142D4E;--muted:#526B82;--navy:#142D4E;--royal:#285B91;--steel:#648DB5;--powder:#DCEAF5;--ice:#EFF6FA;--ivory:#F5F3ED;--white:#FFFFFF;--gold:#D5C39A;--line:#DCEAF5;--bg:#EFF6FA;--forest:#142D4E;--sage:#648DB5;--eucalyptus:#DCEAF5;--cream:#F5F3ED;--purple:#285B91;--purple2:#DCEAF5;--teal:#EFF6FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Arial Rounded MT Bold','Nunito',Arial,sans-serif;font-weight:700}.nav{min-height:70px;background:var(--navy);border-bottom:1px solid var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1160px)/2),24px)}.nav a{color:var(--ivory);text-decoration:none;margin-left:22px;font-weight:800}.nav .brand{font:900 21px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;color:var(--white);margin:0}.container{max-width:1160px;margin:34px auto;padding:0 22px}.welcome{display:flex;align-items:center;justify-content:space-between;margin:10px 0 25px}.welcome h1{font:900 32px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;margin:4px 0}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:var(--sage);margin:0 0 9px}.muted{color:var(--muted)}h2{font:900 20px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;margin:4px 0 17px}h1{font-family:'Arial Rounded MT Bold','Nunito',Arial,sans-serif}.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:25px;margin-bottom:20px;box-shadow:0 7px 24px #142D4E12}.auth{max-width:450px;margin:65px auto;padding:36px}.auth h1{font-size:29px;margin:5px 0 10px}.auth form{margin-top:25px}.pill{background:var(--eucalyptus);color:var(--forest);border-radius:30px;padding:9px 14px;font-size:12px;font-weight:900}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.formgrid.compact{grid-template-columns:repeat(2,1fr);margin-top:20px}.formgrid label,.auth label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:800;color:var(--forest)}.formgrid input,.formgrid select,.formgrid textarea,.auth input{width:100%;border:1px solid var(--line);background:var(--cream);border-radius:10px;padding:12px;font:700 14px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;color:var(--ink);outline:none}.formgrid input:focus,.auth input:focus{border-color:var(--sage)}.formgrid textarea{min-height:70px}.span{grid-column:1/-1}.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.checks label{display:block;background:var(--cream);padding:10px;border-radius:9px}.checks input{width:auto}.primary,.secondary,.danger,.button{border:0;border-radius:10px;padding:12px 17px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block;font-family:inherit}.primary{background:var(--royal);color:var(--white)}.primary:hover{background:var(--navy)}.secondary{background:var(--eucalyptus);color:var(--forest)}.danger{background:var(--gold);color:var(--navy)}.wide{width:100%;margin-top:12px}.grid{display:grid;gap:18px}.two{grid-template-columns:1fr 1fr}.summary-row{grid-template-columns:1.35fr repeat(3,1fr);margin-bottom:20px;align-items:stretch}.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stat span{display:block;color:var(--muted);font-size:12px;font-weight:900}.stat strong{display:block;font:900 26px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;margin-top:7px;overflow-wrap:anywhere}.patient-overview{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.patient-overview strong{font-size:22px}.patient-overview small{color:var(--muted);font-size:11px;line-height:1.5}.patient-overview .button{margin-top:8px;font-size:11px;padding:9px 11px}.checkup-value{font-size:21px!important}.patient-head{display:flex;align-items:center;justify-content:space-between}.patient-head h2{font-size:25px;margin-bottom:4px}.schedule{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.schedule:last-of-type{border-bottom:0}.schedule small,.patient-task small{display:block;color:var(--muted);margin-top:5px}.right{text-align:right}.status{display:block;font-size:11px;color:var(--navy);background:var(--powder);padding:5px 9px;border-radius:20px;margin-top:5px}.big-number{font:900 38px 'Arial Rounded MT Bold','Nunito',Arial,sans-serif;color:var(--navy)}.progress{height:9px;background:var(--ivory);border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--navy),var(--steel));border-radius:20px;transition:width .3s}.food{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}.food p{margin:6px 0;color:var(--muted)}.note{background:var(--ice);color:var(--navy);padding:12px;border-radius:10px;font-size:12px;line-height:1.5}.divider{height:1px;background:var(--line);margin:20px 0}.tiny{padding:8px 10px;font-size:11px}.alert-card{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-left:5px solid var(--royal);background:var(--white);margin-bottom:20px}.alert-row{display:flex;gap:12px;padding:9px 0;font-size:13px}.alert-row span{color:#8b5b38}.patient-task{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}.patient-task p{margin:5px 0;font-size:13px;color:var(--muted)}.patient-task .primary{min-width:130px;min-height:48px}.done{background:var(--eucalyptus);color:var(--forest)}.emergency{border:2px solid var(--steel);background:var(--powder);display:flex;align-items:center;justify-content:space-between;gap:18px}.emergency h2{margin-bottom:8px}.emergency p{margin:0;line-height:1.5}.emergency .danger{flex-shrink:0;background:var(--navy);color:var(--white);font-size:15px;padding:15px 22px}.call-link{color:var(--forest);font-weight:900}.flash{padding:12px 16px;border-radius:10px;margin-bottom:15px}.flash.success{background:var(--eucalyptus);color:var(--forest)}.flash.error{background:#f5e4df;color:#803d32}.account-line{font-size:12px;color:var(--muted);margin:8px 0 0}.account-line b{color:var(--forest)}
+@media(max-width:900px){.summary-row{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.formgrid,.formgrid.compact{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr 1fr}.welcome{align-items:flex-start;gap:15px;flex-direction:column}.alert-card{flex-direction:column}.nav{padding:0 18px}.container{margin:22px auto}}
+@media(max-width:500px){.formgrid,.formgrid.compact{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.patient-task{align-items:flex-start;flex-direction:column}.patient-task .primary{width:100%}.summary-row{grid-template-columns:1fr 1fr}.card{padding:19px}.emergency{align-items:flex-start;flex-direction:column}.emergency .danger{width:100%}}
+
+/* Meal schedule: keep meal name, time, save action and status on one clean line. */
+.meal-schedule{
+  display:grid;
+  grid-template-columns:minmax(105px,1fr) 132px 66px minmax(92px,auto);
+  align-items:center;
+  justify-content:initial;
+  gap:10px;
+  padding:12px 0;
+}
+.meal-schedule b{min-width:0}
+.meal-schedule input[type="time"]{
+  width:100%;
+  min-width:0;
+  border:1px solid var(--line);
+  background:var(--ice);
+  color:var(--navy);
+  border-radius:9px;
+  padding:9px 8px;
+  font:700 13px Arial,sans-serif;
+}
+.meal-schedule .status{margin-top:0;white-space:nowrap;text-align:center}
+.meal-schedule .tiny{white-space:nowrap}
+@media(max-width:600px){
+  .meal-schedule{
+    grid-template-columns:minmax(0,1fr) 116px;
+    gap:8px;
+  }
+  .meal-schedule .tiny{grid-column:2}
+  .meal-schedule .status{grid-column:1}
+}
+
+/* Heart-and-pharmacy-plus brand mark */
+.nav .brand{display:inline-flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;display:block;flex:0 0 auto}
+.dinner-alert{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border:2px solid var(--royal);
+  border-left:7px solid var(--royal);
+  background:linear-gradient(110deg,var(--powder),var(--ice));
+  color:var(--navy);
+}
+.dinner-alert h2{
+  margin:0;
+  color:var(--navy);
+  font-size:19px;
+  line-height:1.45;
+}
+.dinner-alert .eyebrow{color:var(--royal);margin-bottom:6px}
+.dinner-alert-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background:var(--white);
+  font-size:25px;
+}
+
+
+/* Family dashboard medicine inventory */
+.medicine-stock-card{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
+.medicine-stock-card .schedule{border-bottom:0;padding-bottom:8px}
+.stock-line{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:8px 0 2px}
+.stock-label{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1px}
+.stock-count{display:block;color:var(--navy);font-size:25px;font-weight:900;margin-top:3px}
+.stock-form{display:flex;align-items:flex-end;gap:8px}
+.stock-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11px;font-weight:800}
+.stock-form input{width:105px;border:1px solid var(--line);background:var(--ice);border-radius:8px;padding:9px;color:var(--navy);font:700 13px Arial,sans-serif}
+@media(max-width:520px){.stock-line{align-items:flex-start;flex-direction:column}.stock-form{width:100%;flex-wrap:wrap}.stock-form label{flex:1}.stock-form input{width:100%}}
+
+/* Low tablet inventory: highlight counts at four or fewer and keep a clear family alert. */
+.medicine-stock-card.stock-low{
+  border:1px solid #F1B7B7;
+  border-left:5px solid #DC2626;
+  border-radius:12px;
+  background:#FFF7F7;
+  padding:12px 13px;
+}
+.stock-low .stock-count{color:#DC2626}
+.stock-warning{
+  display:block;
+  margin-top:5px;
+  color:#B91C1C;
+  font-size:11px;
+  line-height:1.4;
+  font-weight:900;
+}
+.stock-low .stock-label{color:#B91C1C}
