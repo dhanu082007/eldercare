@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}<header class="welcome"><div><p class="eyebrow">MY DAILY CARE</p><h1>Hello, {{patient.name}} 🙂</h1><p class="muted">Your medicines and meals for today. Tap once when you are done.</p></div><a class="button secondary" href="{{url_for('dashboard')}}">Family dashboard</a></header>
+<section class="card emergency"><div><p class="eyebrow">NEED HELP?</p><h2>Emergency assistance</h2><p>If you need urgent help, use the call buttons below. If there is immediate danger, contact local emergency services.</p></div><button class="danger" onclick="showEmergency({{patient.id}})">Get help now</button><div id="emergency-contacts"></div></section>
+<div class="card"><h2>My details</h2><p>{{patient.name}} · Age {{patient.age}}</p><p><b>Health conditions:</b> {{patient.diseases or 'Not specified'}}</p><p><b>Doctor:</b> {{patient.doctor_name}} · {{patient.doctor_phone}}</p></div>
+<div class="card dinner-alert" role="alert">
+  <span class="dinner-alert-icon" aria-hidden="true">🍽️</span>
+  <div>
+    <p class="eyebrow">MEAL REMINDER</p>
+    <h2>It is time for Dinner, scheduled at 20:00. Please confirm when completed.</h2>
+  </div>
+</div>
+<div class="card note" id="patient-reminder-banner" hidden></div><p class="muted">Reminder alarm: keep this page open and tap/click once to enable sound. The alarm continues until the meal or medicine is confirmed.</p><div class="grid two"><section class="card"><p class="eyebrow">MEDICINE REMINDERS</p><h2>My medicines</h2>{% for m in medicines %}<div class="patient-task"><div><b>{{m.name}}</b><p>{{m.dose}} · {{m.food_relation}}</p><small>{{m.time}} · {{m.instructions}}</small></div><button class="primary confirm-btn" data-type="medicine" data-id="{{m.id}}" data-patient="{{patient.id}}">I took it</button></div>{% else %}<p>No medicines scheduled.</p>{% endfor %}</section>
+<section class="card"><p class="eyebrow">MEAL REMINDERS</p><h2>My meals</h2>{% for m in meals %}<div class="patient-task"><div><b>{{m.name}}</b><p>Scheduled at {{m.time}}</p></div><button class="primary confirm-btn" data-type="meal" data-id="{{m.id}}" data-patient="{{patient.id}}">Meal completed</button></div>{% endfor %}</section></div>
+<section class="card"><p class="eyebrow">FOOD GUIDANCE</p><h2>Foods for my health</h2>{% for d in patient.diseases.split(',') if d %}{% if d in food_guide %}<div class="food"><b>{{d}}</b><p>{{food_guide[d].description}}</p><p><strong>Consume:</strong> {{food_guide[d].consume}}</p><p><strong>Limit:</strong> {{food_guide[d].limit}}</p></div>{% endif %}{% else %}<p>Ask your family member to add your health conditions and doctor-approved food plan.</p>{% endfor %}<p class="note">Please follow your doctor's advice. These are general food suggestions, not a medical diet prescription.</p></section>
+
+{% endblock %}
+{% block scripts %}<script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.confirm-btn').forEach(b=>b.addEventListener('click',()=>confirmTask(b))); startPatientReminders({{patient.id}});});</script>{% endblock %}
