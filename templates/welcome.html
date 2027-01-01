@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142D4E">
+<title>Welcome | ElderCare Smart System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+*{box-sizing:border-box}
+body.welcome-page{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#285B91 0%,#193c65 38%,#102743 100%);color:#fff;font-family:'Arial Rounded MT Bold','Nunito',Arial,sans-serif}
+.welcome-stage{position:relative;isolation:isolate;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:30px 20px;overflow:hidden}
+#particle-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.welcome-glow{position:absolute;width:min(70vw,680px);height:min(70vw,680px);border-radius:50%;background:radial-gradient(circle,#8cc8ff20 0%,#8cc8ff08 45%,transparent 70%);filter:blur(12px);z-index:-1}
+.welcome-content{width:min(100%,760px);text-align:center;position:relative;padding:32px 20px;animation:content-in 1s .4s both}
+.logo-wrap{width:150px;height:150px;margin:0 auto 24px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 22px #9bd3ff66)}
+.logo-wrap:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 50px #8cc8ff30,inset 0 0 30px #8cc8ff18}
+.logo-wrap svg{width:96px;height:96px;position:relative;z-index:2;opacity:0;transform:scale(.7);animation:logo-reveal 1s 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+.welcome-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c8e4ff;font-weight:900;margin:0 0 12px}
+.welcome-content h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:0;color:#fff}
+.welcome-content h1 span{color:#b9dcff}
+.welcome-subtitle{max-width:550px;margin:18px auto 0;color:#e0efff;font-size:clamp(14px,2vw,17px);line-height:1.7;font-weight:600}
+.welcome-actions{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:30px;opacity:0;animation:content-in .8s 2s forwards}
+.start-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:175px;padding:15px 24px;border-radius:999px;background:#fff;color:#142D4E;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 10px 35px #071a3040;transition:transform .2s,box-shadow .2s}
+.start-link:hover{transform:translateY(-3px);box-shadow:0 15px 40px #071a3066}
+.skip-link{position:absolute;right:24px;top:22px;color:#dceaf5;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:800;background:#ffffff0d}
+.skip-link:hover{background:#ffffff20}
+.welcome-footer{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#b9d4eea8;font-size:11px;letter-spacing:.5px}
+@keyframes logo-reveal{to{opacity:1;transform:scale(1)}}
+@keyframes content-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.logo-wrap{width:126px;height:126px}.logo-wrap svg{width:82px;height:82px}.welcome-content{padding:20px 8px}.skip-link{right:14px;top:14px}.welcome-footer{padding:0 15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.logo-wrap svg,.welcome-actions{opacity:1;transform:none}}
+</style>
+</head>
+<body class="welcome-page">
+<main class="welcome-stage">
+<canvas id="particle-field" aria-hidden="true"></canvas><div class="welcome-glow" aria-hidden="true"></div>
+<a class="skip-link" href="{{ url_for('login') }}">Skip intro</a>
+<section class="welcome-content" aria-label="ElderCare welcome">
+<div class="logo-wrap">
+<svg viewBox="0 0 100 100" role="img" aria-label="ElderCare medical heart logo">
+<path d="M50 88S10 62 10 35C10 17 31 7 45 21l5 5 5-5C69 7 90 17 90 35 90 62 50 88 50 88Z" fill="#fff" stroke="#DCEAF5" stroke-width="3"/>
+<rect x="44" y="27" width="12" height="45" rx="3" fill="#285B91"/>
+<rect x="27.5" y="43.5" width="45" height="12" rx="3" fill="#285B91"/>
+</svg>
+</div>
+<p class="welcome-kicker">A smarter way to care</p>
+<h1>Welcome to <span>ElderCare</span></h1>
+<p class="welcome-subtitle">Care, comfort and safety in every moment. Stay connected to the everyday details that matter.</p>
+<div class="welcome-actions"><a class="start-link" href="{{ url_for('login') }}">Get started <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="welcome-footer">ELDERCARE SMART SYSTEM · CARE WITH CONFIDENCE</div>
+</main>
+<script>
+(()=> {
+ const canvas=document.getElementById('particle-field'),ctx=canvas.getContext('2d');
+ let w=0,h=0,particles=[],raf=0;
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){
+   const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+   canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+   canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.min(125,Math.max(55,Math.floor(w*h/11500)));
+   particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.6,
+     vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,a:Math.random()*.48+.18,phase:Math.random()*6.28}));
+ }
+ function draw(t){
+   ctx.clearRect(0,0,w,h);
+   const cx=w/2,cy=h*.39;
+   for(const p of particles){
+     p.x+=p.vx;p.y+=p.vy;p.phase+=.012;
+     if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;if(p.y<-8)p.y=h+8;if(p.y>h+8)p.y=-8;
+     const alpha=p.a*(.72+.28*Math.sin(p.phase));
+     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(190,224,255,${alpha})`;ctx.fill();
+     const dx=p.x-cx,dy=p.y-cy,dist=Math.hypot(dx,dy);
+     if(dist<135){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(cx,cy);ctx.strokeStyle=`rgba(190,224,255,${.055*(1-dist/135)})`;ctx.lineWidth=.6;ctx.stroke();}
+   }
+   if(!reduce)raf=requestAnimationFrame(draw);
+ }
+ resize();draw(0);window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw(0)});
+})();
+</script>
+</body></html>
